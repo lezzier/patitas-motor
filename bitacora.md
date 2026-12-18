@@ -315,3 +315,26 @@ La espera se calcula restando la llegada al inicio de atención. La última cons
 ## Comparación con el programa
 
 Al ejecutar `node src/simulacion.js`, las siete filas coincidieron con la traza manual en mascota, tipo, llegada, inicio y espera. Los promedios fueron 8,33 minutos para urgencias y 58,75 para generales. Rocky comenzó a las 09:00 y Max a las 09:20, como se había previsto. No hubo discrepancias que corregir.
+
+# Reto 7 — Deshacer y rehacer
+
+Elegí reutilizar `Node` para construir una pila LIFO. El último dato apilado es el primero que sale. Tanto `push` como `pop` cambian solo el tope y el contador. Así evito el costo ocasional de ampliar un arreglo. `peek` consulta el tope y `size` e `isEmpty` leen el contador. Las cinco operaciones cuestan O(1). Restaurar una posición en el historial enlazado puede requerir O(n).
+
+Cada acción guarda la operación, la mascota, la atención y su posición original. Al deshacer una eliminación, el editor vuelve a insertar la atención en esa posición. Al deshacer la primera alta también retira el historial si esa alta lo creó.
+
+## Traza verificada con `node pruebas/editor.js`
+
+Para Lola, A representa vacunación, B control de peso y C limpieza dental. En las pilas, + indica agregar y - indica eliminar. El tope está a la derecha y ∅ indica una pila vacía.
+
+| Paso | Historial | Deshacer | Rehacer |
+|---|---|---|---|
+| 1. Agregar A | A | +A | ∅ |
+| 2. Agregar B | A B | +A +B | ∅ |
+| 3. Eliminar A | B | +A +B -A | ∅ |
+| 4. Deshacer | A B | +A +B | -A |
+| 5. Deshacer | A | +A | -A +B |
+| 6. Rehacer | A B | +A +B | -A |
+| 7. Agregar C | A B C | +A +B +C | ∅ |
+| 8. Rehacer | A B C | +A +B +C | ∅ |
+
+En el paso 5, agregar B queda encima de eliminar A en la pila de rehacer. El paso 6 recupera B. En el paso 7, agregar C descarta la eliminación pendiente de A. Por eso el último intento de rehacer conserva A, B y C y deja ambas pilas intactas.
