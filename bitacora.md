@@ -395,3 +395,26 @@ El tope de la pila está a la derecha. Cada llamada mantiene su propio total.
 | Con Oftalmología dentro de Especializada | 10 | 4 |
 
 La segunda ejecución de las mismas funciones muestra la ruta Patitas → Consultas → Especializada → Oftalmología. La nueva categoría lleva seis espacios de sangría y su servicio ocho. Usé $120.000 como precio de ejemplo para la consulta oftalmológica.
+
+# Reto 10 — Búsqueda, rutas y paquetes
+
+## Error de aplicar el descuento en cada llamada recursiva
+
+El paquete de Cirugías incluye los servicios de dos subcategorías. Si cada llamada devuelve su subtotal con descuento, la categoría superior vuelve a descontar precios ya rebajados.
+
+| Subcategoría | Suma de precios | Resultado si se descuenta antes de tiempo |
+|---|---:|---:|
+| Esterilización | $280.000 + $350.000 = $630.000 | $567.000 |
+| Limpieza dental | $150.000 | $135.000 |
+| Total recibido por Cirugías | $780.000 | $702.000 |
+
+- Cálculo incorrecto con dos descuentos sucesivos — ($567.000 + $135.000) × 0,90 = $631.800.
+- Cálculo correcto con un único descuento — ($630.000 + $150.000) × 0,90 = $702.000.
+
+El error reduce el cobro en $70.200. Dos descuentos del 10 % dejan el precio en el 81 % del original, equivalente a descontar el 19 %. En ramas más profundas el error se acumularía aún más.
+
+Para evitarlo, `sumPrices` suma los precios completos de todas las ramas. Solo `packagePrice` multiplica el total por 0,90.
+
+## Verificación
+
+Con `node pruebas/catalogo.js` comprobé la ruta Patitas › Cirugías › Esterilización › Gata, el retorno temprano y la ausencia de Peluquería. En el catálogo original, el rango inclusivo de $80.000 a $150.000 contiene Consulta a domicilio, Dermatología, Cardiología, Con anestesia y Triple felina. Una categoría vacía devuelve null al buscar el servicio o su ruta, 0 para el paquete y un arreglo vacío para el rango.

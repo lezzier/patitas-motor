@@ -84,6 +84,74 @@ function depth(category) {
     return 1 + maxChildDepth;
 }
 
+function findService(category, name) {
+    for (const service of category.services) {
+        if (service.name === name) {
+            return service;
+        }
+    }
+
+    for (const child of category.subcategories) {
+        const service = findService(child, name);
+        if (service !== null) {
+            return service;
+        }
+    }
+
+    return null;
+}
+
+function servicePath(category, name) {
+    for (const service of category.services) {
+        if (service.name === name) {
+            return [category.name, service.name];
+        }
+    }
+
+    for (const child of category.subcategories) {
+        const path = servicePath(child, name);
+        if (path !== null) {
+            return [category.name, ...path];
+        }
+    }
+
+    return null;
+}
+
+function sumPrices(category) {
+    let total = 0;
+
+    for (const service of category.services) {
+        total += service.price;
+    }
+
+    for (const child of category.subcategories) {
+        total += sumPrices(child);
+    }
+
+    return total;
+}
+
+function packagePrice(category) {
+    return sumPrices(category) * 0.9;
+}
+
+function servicesInRange(category, min, max) {
+    const matches = [];
+
+    for (const service of category.services) {
+        if (service.price >= min && service.price <= max) {
+            matches.push(service);
+        }
+    }
+
+    for (const child of category.subcategories) {
+        matches.push(...servicesInRange(child, min, max));
+    }
+
+    return matches;
+}
+
 if (require.main === module) {
     console.log('Catálogo original');
     listCatalog(catalog);
@@ -102,4 +170,7 @@ if (require.main === module) {
     console.log('Niveles:', depth(catalog));
 }
 
-module.exports = { catalog, countServices, listCatalog, depth };
+module.exports = {
+    catalog, countServices, listCatalog, depth,
+    findService, servicePath, packagePrice, servicesInRange
+};
