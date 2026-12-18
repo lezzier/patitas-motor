@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const Queue = require('../src/Cola.js');
+const Queue = require('../src/estructuras/Cola.js');
 
 const tickets = [
     { pet: 'Lola', guardian: 'Ana', arrivalTime: '08:00', reason: 'Vacunación' },

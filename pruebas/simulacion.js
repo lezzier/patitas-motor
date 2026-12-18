@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const Reception = require('../src/Recepcion.js');
+const Reception = require('../src/dominio/Recepcion.js');
 const simulate = require('../src/simulacion.js');
 
 const reception = new Reception();

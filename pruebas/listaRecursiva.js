@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const LinkedList = require('../src/ListaEnlazada.js');
+const LinkedList = require('../src/estructuras/ListaEnlazada.js');
 const registry = require('../src/reporte.js');
 
 function verifyHistory(pet, history) {

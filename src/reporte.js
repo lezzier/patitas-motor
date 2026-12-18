@@ -1,4 +1,4 @@
-const ClinicalRegistry = require('./RegistroClinico.js');
+const ClinicalRegistry = require('./dominio/RegistroClinico.js');
 
 const registry = new ClinicalRegistry();
 const currency = new Intl.NumberFormat('es-CO', { useGrouping: true });

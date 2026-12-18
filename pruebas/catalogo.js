@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const {
     catalog, findService, servicePath, packagePrice, servicesInRange
-} = require('../src/catalogo.js');
+} = require('../src/dominio/catalogo.js');
 
 const consultations = catalog.subcategories.find(category => category.name === 'Consultas');
 const surgeries = catalog.subcategories.find(category => category.name === 'Cirugías');
