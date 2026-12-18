@@ -290,3 +290,28 @@ Sea n la cantidad de turnos en espera.
 | Consultar el tamaño | O(1), lee `count` | O(1), lee `length` |
 
 Vaciar la cola de nodos cuesta O(n) en total. En un arreglo contiguo, extraer siempre el primero puede requerir (n − 1) + (n − 2) + … + 1 desplazamientos, un costo total O(n²). El motor de JavaScript puede optimizar algunos desplazamientos.
+
+# Reto 6 — Recepción con prioridad
+
+## Cálculo manual previo a la simulación
+
+El único consultorio queda libre cada 20 minutos mientras haya pacientes. Una urgencia espera a que termine la consulta en curso. Si alguien llega justo cuando se libera el consultorio, lo registro antes de elegir el siguiente turno. Dentro de cada cola atiendo por orden de llegada.
+
+| Inicio | Mascota | Tipo | Llegada | Espera (min) | Motivo de la elección |
+|---|---|---|---|---:|---|
+| 08:00 | Toby | General | 08:00 | 0 | Es el único que ha llegado. |
+| 08:20 | Luna | Urgencia | 08:10 | 10 | Tiene prioridad sobre Max y Simón. |
+| 08:40 | Kira | Urgencia | 08:25 | 15 | Espera desde la consulta de Luna. Nala se suma a las generales. |
+| 09:00 | Rocky | Urgencia | 09:00 | 0 | Llega justo cuando termina la consulta de Kira. |
+| 09:20 | Max | General | 08:05 | 75 | Ya no hay urgencias y llegó antes que Simón y Nala. |
+| 09:40 | Simón | General | 08:20 | 80 | Llegó antes que Nala. |
+| 10:00 | Nala | General | 08:40 | 80 | Es la última en espera. |
+
+La espera se calcula restando la llegada al inicio de atención. La última consulta termina a las 10:20.
+
+- Urgencias (10 + 15 + 0) / 3 = 8,33 minutos en promedio.
+- Generales (0 + 75 + 80 + 80) / 4 = 58,75 minutos en promedio.
+
+## Comparación con el programa
+
+Al ejecutar `node src/simulacion.js`, las siete filas coincidieron con la traza manual en mascota, tipo, llegada, inicio y espera. Los promedios fueron 8,33 minutos para urgencias y 58,75 para generales. Rocky comenzó a las 09:00 y Max a las 09:20, como se había previsto. No hubo discrepancias que corregir.
