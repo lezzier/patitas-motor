@@ -174,3 +174,52 @@ Sea n la cantidad de nodos de la lista.
 | `toArray()` | O(n) | Recorre la lista una vez y agrega cada dato al arreglo con costo amortizado O(1). |
 | `isEmpty()` | O(1) | Compara el contador con cero. |
 | `getSize()` | O(1) | Devuelve el contador que se actualiza en cada inserción. |
+
+# Reto 3 — Búsqueda, inserción y eliminación
+
+## Dibujos previos a la eliminación
+
+En cada dibujo, las flechas entre nodos representan enlaces `next`. Los tres ejemplos parten de la misma lista.
+
+### 1. Eliminar la cabeza A
+
+```text
+Antes     head → A → B → C → null    tail = C    size = 3
+Después   head → B → C → null        tail = C    size = 2
+```
+
+Como A no tiene anterior, movemos `head` a `A.next`. Si A fuera el único nodo, tanto `head` como `tail` quedarían en null y el tamaño sería cero.
+
+### 2. Eliminar el nodo intermedio B
+
+```text
+Antes     head → A → B → C → null    tail = C    size = 3
+Después   head → A ─────→ C → null   tail = C    size = 2
+```
+
+Con A como anterior y B como actual, asignamos `A.next = B.next`. Así C sigue siendo accesible desde la cabeza.
+
+### 3. Eliminar la cola C
+
+```text
+Antes     head → A → B → C → null    tail = C    size = 3
+Después   head → A → B → null        tail = B    size = 2
+```
+
+Asignamos `B.next = C.next`, que vale null, y movemos `tail` a B.
+
+## Complejidad de las operaciones
+
+Con n nodos y una condición que cuesta O(1) por dato, las tres operaciones usan O(1) de espacio auxiliar.
+
+| Método | Mejor caso | Peor caso | Trabajo realizado |
+|---|---|---|---|
+| `find(condition)` | O(1) | O(n) | Devuelve el primer dato que cumple la condición o null al terminar el recorrido. |
+| `insertAfter(condition, data)` | O(1) | O(n) | Busca la primera coincidencia. Una vez localizada, insertar cuesta O(1). Sin coincidencia la lista queda igual. |
+| `remove(condition)` | O(1) | O(n) | Busca con anterior y actual. Una vez localizado el nodo, actualizar las referencias y el tamaño cuesta O(1). |
+
+El mejor caso ocurre si la lista está vacía o si la cabeza cumple la condición. Si solo coincide la cola o no hay coincidencias, se revisan los n nodos.
+
+### ¿Por qué eliminar la cola requiere recorrer la lista?
+
+`tail` permite acceder directamente al último nodo, pero cada nodo solo guarda un enlace hacia adelante. Para eliminar C en A → B → C necesitamos encontrar B, dejar su enlace en null y convertirlo en la nueva cola. Por eso avanzamos desde `head` guardando el nodo anterior en `previous` mientras `current` avanza hasta C.
