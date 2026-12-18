@@ -359,3 +359,39 @@ En esta tabla n representa la cantidad de elementos de la estructura recorrida. 
 ## Corrección del sábado
 
 A las 08:40 se registró por error la atención de Luna en el historial de Toby. Al comparar la mascota seleccionada con el turno, el editor deshizo la última alta y registró la atención en Luna. Toby conservó su control de vacunas. La nueva alta vació la pila de rehacer.
+
+# Reto 9 — Catálogo recursivo de servicios
+
+## Diseño previo a la implementación
+
+Cada llamada procesa una categoría. El caso base es implícito porque, cuando no hay subcategorías, el ciclo `for...of` no ejecuta ninguna llamada adicional.
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| `countServices(category)` | Devuelve la cantidad de servicios propios. | Cuenta los servicios de cada subcategoría por separado. | Suma los resultados al número de servicios propios. |
+| `listCatalog(category, level)` | Imprime la categoría y sus servicios con sus precios. | Lista cada subcategoría con un nivel más de sangría. | Imprime primero la categoría y sus servicios, seguidos de las ramas hijas en el orden del catálogo. |
+| `depth(category)` | Una categoría sin hijas tiene profundidad 1. | Calcula la profundidad de cada subcategoría. | Suma 1 a la mayor profundidad hija, tomando 0 como máximo inicial. |
+
+Patitas cuenta como primer nivel de categorías, aunque se imprime con sangría cero. Los servicios aparecen bajo su categoría y no añaden niveles a la profundidad.
+
+## Pila de llamadas de `countServices` en Cirugías
+
+El tope de la pila está a la derecha. Cada llamada mantiene su propio total.
+
+| Paso | Pila activa | Resultado parcial |
+|---|---|---|
+| 1 | Cirugías | Comienza con 0 servicios propios. |
+| 2 | Cirugías → Esterilización | Cuenta Gata y Perra. Sin hijas, devuelve 2. |
+| 3 | Cirugías | Acumula 0 + 2 = 2. |
+| 4 | Cirugías → Limpieza dental | Cuenta Con anestesia. Sin hijas, devuelve 1. |
+| 5 | Cirugías | Acumula 2 + 1 = 3 y devuelve 3. |
+| 6 | Vacía | Terminó el conteo de esta rama. |
+
+## Verificación con `node src/catalogo.js`
+
+| Catálogo | Servicios | Niveles de categorías |
+|---|---:|---:|
+| Original | 9 | 3 |
+| Con Oftalmología dentro de Especializada | 10 | 4 |
+
+La segunda ejecución de las mismas funciones muestra la ruta Patitas → Consultas → Especializada → Oftalmología. La nueva categoría lleva seis espacios de sangría y su servicio ocho. Usé $120.000 como precio de ejemplo para la consulta oftalmológica.
