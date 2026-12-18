@@ -2,7 +2,7 @@
 
 ## 1. Diagrama de Nodos y Flechas (Lista Enlazada Completa)
 
-En una lista simplemente enlazada, cada nodo almacena sus propios datos (`fact`) y una referencia o puntero (`next`) que apunta a la dirección de memoria del siguiente nodo. El recorrido comienza siempre desde la cabeza (`head`).
+En una lista simplemente enlazada, cada nodo almacena sus propios datos (`data`) y una referencia o puntero (`next`) que apunta a la dirección de memoria del siguiente nodo. El recorrido comienza siempre desde la cabeza (`head`).
 
 ```text
 [head]
@@ -11,7 +11,7 @@ En una lista simplemente enlazada, cada nodo almacena sus propios datos (`fact`)
 ┌──────────────────────────────┐         ┌──────────────────────────────┐         ┌──────────────────────────────┐
 │     Nodo 1 (attention1)      │         │     Nodo 2 (attention2)      │         │     Nodo 3 (attention3)      │
 ├──────────────────────────────┤         ├──────────────────────────────┤         ├──────────────────────────────┤
-│ fact:                        │         │ fact:                        │         │ fact:                        │
+│ data:                        │         │ data:                        │         │ data:                        │
 │   date: "02/02"              │  next   │   date: "15/03"              │  next   │   date: "20/05"              │  next
 │   reason: "vacunación"       │ ──────> │   reason: "control de peso"  │ ──────> │   reason: "limpieza dental"  │ ──────> null
 │   veterinarian: "Dra. Ríos"  │         │   veterinarian: "Dr. Gómez"  │         │   veterinarian: "Dra. Ríos"  │
@@ -42,7 +42,7 @@ attention1.next = null;
 ┌──────────────────────────────┐
 │     Nodo 1 (attention1)      │
 ├──────────────────────────────┤  next
-│ fact: { ... , cost: 85000 }  │ ──────> null  (Fin abrupto de la lista accesible)
+│ data: { ... , cost: 85000 }  │ ──────> null  (Fin abrupto de la lista accesible)
 └──────────────────────────────┘
       x   (Enlace perdido / roto)
       │
@@ -50,7 +50,7 @@ attention1.next = null;
 ┌──────────────────────────────┐         ┌──────────────────────────────┐
 │     Nodo 2 (attention2)      │         │     Nodo 3 (attention3)      │
 ├──────────────────────────────┤  next   ├──────────────────────────────┤  next
-│ fact: { ... , cost: 40000 }  │ ──────> │ fact: { ... , cost: 150000 } │ ──────> null
+│ data: { ... , cost: 40000 }  │ ──────> │ data: { ... , cost: 150000 } │ ──────> null
 └──────────────────────────────┘         └──────────────────────────────┘
 [ INALCANZABLES DESDE 'head' - NODOS HUÉRFANOS EN LA LISTA ]
 ```
@@ -61,7 +61,7 @@ attention1.next = null;
 
 Al ejecutar el código con el enlace perdido (`attention1.next = null`):
 
-### A. Recorrido de Impresión (`console.log(current.fact)`)
+### A. Recorrido de Impresión (`console.log(current.data)`)
 1. Se inicializa el puntero de recorrido: `let current = head;` (apunta a `attention1`).
 2. Se evalúa la condición del ciclo: `current !== null` (verdadero).
 3. Se imprime la atención 1: `{ date: '02/02', reason: 'vacunación', ... }`.

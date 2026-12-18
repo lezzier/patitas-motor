@@ -1,9 +1,9 @@
-class nodo {
-    constructor (fact){
+class Node {
+    constructor (data){
 
-        this.fact = fact;
+        this.data = data;
         this.next = null;
     }
 }
 
-module.exports = nodo;
+module.exports = Node;
