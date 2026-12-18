@@ -241,3 +241,52 @@ Se comparan una lista simplemente enlazada con cabeza y cola y un arreglo dinám
 ## Última vacunación
 
 Las atenciones se cargan de la más antigua a la más reciente. Al imprimir el historial contamos las vacunaciones. Como `find` devuelve la primera coincidencia, su condición descuenta una unidad por cada vacunación y solo se cumple cuando el contador llega a cero. Si ninguna atención es una vacunación, `find` devuelve null y el reporte muestra «sin registro». Los dos recorridos cuestan O(n) en total y requieren O(1) de espacio auxiliar por historial.
+
+# Reto 5 — Cola FIFO de recepción
+
+## Estado de la cola
+
+El primer turno en llegar es el primero en salir. Cada flecha entre turnos representa el enlace `next` de un nodo.
+
+```text
+Después de encolar a Lola, Toby y Mía
+
+front → [Lola] → [Toby] → [Mía] → null
+                            ↑
+                           rear
+size() = 3
+
+Después de desencolar una vez, sale Lola
+
+front → [Toby] → [Mía] → null
+                   ↑
+                  rear
+size() = 2
+```
+
+Al salir Lola, `front` avanza a Toby y `rear` sigue apuntando a Mía. Cuando sale el último turno, ambas referencias quedan en null.
+
+## Medición con 100.000 turnos
+
+Ejecuté `node pruebas/cola.js` con Node.js v26.12.0. Antes de iniciar los cronómetros se crearon 100.000 objetos a partir de los cinco turnos de ejemplo. Ambas estructuras recibieron los mismos objetos en el mismo orden. Con `console.time` y `console.timeEnd` medí por separado el llenado y el vaciado completos.
+
+| Estructura | Encolar 100.000 | Desencolar 100.000 |
+|---|---:|---:|
+| Cola con nodos | 30,759 ms | 5,026 ms |
+| Arreglo con `push` y `shift` | 19,263 ms | 2.751 ms |
+
+Son tiempos de una ejecución y pueden variar. El arreglo se llenó más rápido en esta prueba. La mayor diferencia apareció al vaciarlo, cuando los 100.000 llamados a `shift` tardaron 2,751 segundos.
+
+## Complejidad por operación
+
+Sea n la cantidad de turnos en espera.
+
+| Operación | Cola con nodos | Arreglo |
+|---|---|---|
+| Encolar | O(1), enlaza el nuevo nodo desde `rear` | `push` cuesta O(1) amortizado y puede costar O(n) al ampliar la capacidad |
+| Desencolar | O(1), avanza `front` y al salir el último limpia `rear` | `shift` cuesta O(n) en el modelo de arreglo contiguo porque desplaza los elementos restantes |
+| Ver el frente | O(1), lee `front.data` si existe | O(1), accede a la posición 0 |
+| Consultar si está vacía | O(1), compara `count` con cero | O(1), compara `length` con cero |
+| Consultar el tamaño | O(1), lee `count` | O(1), lee `length` |
+
+Vaciar la cola de nodos cuesta O(n) en total. En un arreglo contiguo, extraer siempre el primero puede requerir (n − 1) + (n − 2) + … + 1 desplazamientos, un costo total O(n²). El motor de JavaScript puede optimizar algunos desplazamientos.
