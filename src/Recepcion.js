@@ -19,7 +19,12 @@ class Reception {
             return this.emergencies.dequeue();
         }
 
-        return this.generalVisits.dequeue();
+        if (!this.generalVisits.isEmpty()) {
+            return this.generalVisits.dequeue();
+        }
+
+        console.log('Sala vacía. No hay mascotas en espera.');
+        return null;
     }
 }
 
