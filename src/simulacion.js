@@ -1,5 +1,5 @@
-const Reception = require('./Recepcion.js');
-const Editor = require('./Editor.js');
+const Reception = require('./dominio/Recepcion.js');
+const Editor = require('./dominio/Editor.js');
 
 const duration = 20;
 const arrivals = [
@@ -72,13 +72,10 @@ function simulate() {
         totals[ticket.type].count++;
     }
 
-    return { report, totals, registry: editor.registry };
+    return { report, totals, registry: editor.registry, editor };
 }
 
-if (require.main === module) {
-    console.log('Motor Patitas v0.2 — Sábado');
-    const { report, totals, registry } = simulate();
-
+function printReport(report, totals) {
     console.log('\nMascota | Tipo | Llegada | Atención | Espera (min)');
     for (const { pet, type, arrivalTime, start, wait } of report) {
         console.log(`${pet} | ${type} | ${formatTime(arrivalTime)} | ${formatTime(start)} | ${wait}`);
@@ -88,7 +85,9 @@ if (require.main === module) {
         const average = (group.wait / group.count).toFixed(2).replace('.', ',');
         console.log(`Espera promedio (${type}): ${average} min`);
     }
+}
 
+function printHistories(registry) {
     console.log('\nHistoriales del sábado');
     for (const [pet, history] of registry.histories) {
         history.traverse(visit => {
@@ -97,4 +96,13 @@ if (require.main === module) {
     }
 }
 
+if (require.main === module) {
+    console.log('Motor Patitas v0.2 — Sábado');
+    const { report, totals, registry } = simulate();
+    printReport(report, totals);
+    printHistories(registry);
+}
+
 module.exports = simulate;
+module.exports.printReport = printReport;
+module.exports.printHistories = printHistories;

@@ -471,3 +471,26 @@ Se compara el peor caso para n atenciones con costo constante por condición y p
 - **Costo.** Mantengo la suma iterativa con `traverse()` del reporte. Acumula el costo mientras muestra las atenciones y usa memoria auxiliar constante.
 - **Búsqueda.** Mantengo `find()` iterativo. Ambas versiones terminan en la primera coincidencia, pero la iterativa puede llegar al final sin acumular llamadas.
 - **Impresión inversa.** Adopto `printReverse()` recursivo para historiales cortos porque conserva los enlaces sin crear una copia explícita. Para historiales grandes evitaría esta versión por el riesgo de desbordamiento. La alternativa iterativa de la prueba requiere una copia de O(n) y queda fuera de la restricción del método solicitado.
+
+# Reto 12 — Cierre de Motor Patitas v1.0
+
+## De los nodos a la demostración
+
+| MiniReto | Qué construí | Estructura elegida y motivo |
+|---|---|---|
+| 1. La consulta cero | Enlacé tres atenciones y recorrí la cadena. | Un nodo guarda el dato y el enlace. Cortar ese enlace muestra por qué se pierde acceso al resto. |
+| 2. Historial clínico | Implementé inserciones en ambos extremos y recorridos. | La lista enlazada con cabeza y cola permite insertar al inicio y al final en O(1). |
+| 3. Correcciones | Añadí búsqueda, inserción intermedia y eliminación. | Mantener el nodo anterior y el actual permite reconectar la cadena sin perder la siguiente atención. |
+| 4. Motor v0.1 | Agrupé historiales y calculé costos y vacunaciones. | Un Map permite localizar por nombre la lista independiente de cada mascota. |
+| 5. Sala de espera | Registré turnos y medí el costo de retirar 100.000 elementos. | Una cola FIFO con frente y final respeta la llegada y evita desplazar elementos. |
+| 6. Urgencias | Simulé un consultorio y calculé los tiempos de espera. | Dos colas separan prioridades y conservan el orden dentro de cada grupo. |
+| 7. Deshacer y rehacer | Guardé las acciones y las posiciones originales. | Dos pilas LIFO recuperan la operación más reciente en cada dirección. |
+| 8. Motor v0.2 | Conecté recepción, editor e historiales y corregí el registro de Luna. | Las colas eligen al paciente, las listas conservan su historial y las pilas revierten errores. |
+| 9. Catálogo | Conté y listé servicios y calculé niveles. | Las categorías anidadas forman un árbol que la recursión recorre sin fijar la profundidad. |
+| 10. Facturación | Busqué rutas, filtré precios y calculé paquetes. | Un arreglo conserva la ruta y la suma recursiva combina ramas antes del único descuento. |
+| 11. Historial recursivo | Comparé recorridos y reproduje el desbordamiento. | Elegí el contador para tamaño y recorridos iterativos para costos y búsqueda. La pila de llamadas permite imprimir al revés historiales cortos. |
+| 12. Motor v1.0 | Integré la demostración, reorganicé los módulos y reuní las pruebas. | El mismo registro enlaza los turnos atendidos con las acciones del editor y los historiales finales. El catálogo aporta la ruta y el precio del paquete. |
+
+En la demostración final, la consulta de Nala se registra dos veces. Al eliminar la copia queda una atención, al deshacer vuelven a aparecer dos y al rehacer queda una. Los siete historiales finales conservan una consulta cada uno. La ruta de Gata termina en Esterilización › Gata y el paquete de Cirugías cuesta $702.000.
+
+Desde v1.0 el comando para ejecutar el catálogo del reto 9 es `node src/dominio/catalogo.js`.

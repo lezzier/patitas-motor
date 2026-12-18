@@ -1,4 +1,4 @@
-const Queue = require('./Cola.js');
+const Queue = require('../estructuras/Cola.js');
 
 class Reception {
     constructor() {

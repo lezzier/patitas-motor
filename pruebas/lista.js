@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const LinkedList = require('../src/ListaEnlazada.js');
+const LinkedList = require('../src/estructuras/ListaEnlazada.js');
 
 function verifyList(list, expected) {
     assert.equal(list.size, expected.length);

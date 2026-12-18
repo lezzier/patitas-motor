@@ -1,5 +1,5 @@
 const ClinicalRegistry = require('./RegistroClinico.js');
-const Stack = require('./Pila.js');
+const Stack = require('../estructuras/Pila.js');
 
 function atPosition(position) {
     let index = 0;
