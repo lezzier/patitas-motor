@@ -32,6 +32,61 @@ class LinkedList {
         this.size++;
     }
 
+    find(condition) {
+        let current = this.head;
+        while (current !== null) {
+            if (condition(current.data)) {
+                return current.data;
+            }
+            current = current.next;
+        }
+        return null;
+    }
+
+    insertAfter(condition, data) {
+        let current = this.head;
+        while (current !== null) {
+            if (condition(current.data)) {
+                if (current === this.tail) {
+                    this.append(data);
+                    return;
+                }
+
+                const node = new Node(data);
+                node.next = current.next;
+                current.next = node;
+                this.size++;
+                return;
+            }
+            current = current.next;
+        }
+    }
+
+    remove(condition) {
+        let previous = null;
+        let current = this.head;
+
+        while (current !== null) {
+            if (condition(current.data)) {
+                if (previous === null) {
+                    this.head = current.next;
+                } else {
+                    previous.next = current.next;
+                }
+
+                if (current === this.tail) {
+                    this.tail = previous;
+                }
+
+                this.size--;
+                return current.data;
+            }
+            previous = current;
+            current = current.next;
+        }
+        return null;
+    }
+
     traverse(callback) {
         let current = this.head;
         while (current !== null) {
