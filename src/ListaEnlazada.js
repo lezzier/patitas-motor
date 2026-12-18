@@ -108,6 +108,59 @@ class LinkedList {
     getSize() {
         return this.size;
     }
+
+    recursiveSize() {
+        function count(node) {
+            if (node === null) {
+                return 0;
+            }
+
+            return 1 + count(node.next);
+        }
+
+        return count(this.head);
+    }
+
+    recursiveTotalCost() {
+        function sumCosts(node) {
+            if (node === null) {
+                return 0;
+            }
+
+            return node.data.cost + sumCosts(node.next);
+        }
+
+        return sumCosts(this.head);
+    }
+
+    recursiveFind(condition) {
+        function search(node) {
+            if (node === null) {
+                return null;
+            }
+
+            if (condition(node.data)) {
+                return node.data;
+            }
+
+            return search(node.next);
+        }
+
+        return search(this.head);
+    }
+
+    printReverse() {
+        function print(node) {
+            if (node === null) {
+                return;
+            }
+
+            print(node.next);
+            console.log(node.data);
+        }
+
+        print(this.head);
+    }
 }
 
 module.exports = LinkedList;
