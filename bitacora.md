@@ -338,3 +338,24 @@ Para Lola, A representa vacunación, B control de peso y C limpieza dental. En l
 | 8. Rehacer | A B C | +A +B +C | ∅ |
 
 En el paso 5, agregar B queda encima de eliminar A en la pila de rehacer. El paso 6 recupera B. En el paso 7, agregar C descarta la eliminación pendiente de A. Por eso el último intento de rehacer conserva A, B y C y deja ambas pilas intactas.
+
+# Reto 8 — Motor Patitas v0.2
+
+## Estructuras y operaciones del motor
+
+En esta tabla n representa la cantidad de elementos de la estructura recorrida. Para las búsquedas se supone una condición de costo constante.
+
+| Estructura o componente | Principio | Uso en Patitas | Complejidad de las operaciones principales |
+|---|---|---|---|
+| Nodo | Enlace secuencial | Guarda un dato y la referencia al siguiente nodo | Crear, leer y cambiar el enlace O(1) |
+| Lista simplemente enlazada | Secuencial | Historial de una mascota | Insertar al inicio o al final y consultar tamaño O(1). Recorrer, buscar, insertar tras una condición o eliminar por condición O(n) en el peor caso |
+| Map del registro clínico | Acceso por clave | Asocia cada mascota con su lista | Consultar, crear el historial y registrar al final O(1) en promedio con una tabla hash |
+| Cola | FIFO | Mantiene el orden de llegada dentro de cada tipo de turno | Encolar, desencolar, mirar el frente, consultar tamaño o vacío O(1) |
+| Recepción | Prioridad entre dos colas FIFO | Elige urgencias antes que consultas generales | Registrar y llamar O(1) |
+| Pila | LIFO | Guarda las acciones más recientes en el tope | Apilar, desapilar, mirar el tope, consultar tamaño o vacío O(1) |
+| Editor | Dos pilas LIFO | Deshace y rehace acciones del registro | Agregar O(1) en promedio. Eliminar, deshacer o rehacer pueden costar O(n) por el recorrido del historial |
+| Arreglos de la simulación | Secuencial | Conservan las llegadas ordenadas y el reporte final | Acceder por índice O(1), agregar al final O(1) amortizado y recorrer O(n) |
+
+## Corrección del sábado
+
+A las 08:40 se registró por error la atención de Luna en el historial de Toby. Al comparar la mascota seleccionada con el turno, el editor deshizo la última alta y registró la atención en Luna. Toby conservó su control de vacunas. La nueva alta vació la pila de rehacer.
