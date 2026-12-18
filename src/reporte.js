@@ -30,31 +30,35 @@ registry.registerVisit('Mía', {
     date: '25/02', reason: 'Control posquirúrgico', veterinarian: 'Dra. Ríos', cost: 0
 });
 
-const isVaccination = visit => visit.reason.startsWith('Vacunación');
+if (require.main === module) {
+    const isVaccination = visit => visit.reason.startsWith('Vacunación');
 
-console.log('Motor Patitas v0.1');
-for (const [pet, history] of registry.histories) {
-    let total = 0;
-    let remainingVaccinations = 0;
+    console.log('Motor Patitas v0.1');
+    for (const [pet, history] of registry.histories) {
+        let total = 0;
+        let remainingVaccinations = 0;
 
-    console.log(`\nHistorial de ${pet}`);
-    history.traverse(visit => {
-        console.log(`${visit.date} | ${visit.reason} | ${visit.veterinarian} | $${currency.format(visit.cost)}`);
-        total += visit.cost;
-        if (isVaccination(visit)) {
-            remainingVaccinations++;
-        }
-    });
+        console.log(`\nHistorial de ${pet}`);
+        history.traverse(visit => {
+            console.log(`${visit.date} | ${visit.reason} | ${visit.veterinarian} | $${currency.format(visit.cost)}`);
+            total += visit.cost;
+            if (isVaccination(visit)) {
+                remainingVaccinations++;
+            }
+        });
 
-    const lastVaccination = history.find(visit => {
-        if (!isVaccination(visit)) {
-            return false;
-        }
-        remainingVaccinations--;
-        return remainingVaccinations === 0;
-    });
+        const lastVaccination = history.find(visit => {
+            if (!isVaccination(visit)) {
+                return false;
+            }
+            remainingVaccinations--;
+            return remainingVaccinations === 0;
+        });
 
-    console.log(`Atenciones: ${history.getSize()}`);
-    console.log(`Costo total: $${currency.format(total)}`);
-    console.log(`Última vacunación: ${lastVaccination ? lastVaccination.date : 'sin registro'}`);
+        console.log(`Atenciones: ${history.getSize()}`);
+        console.log(`Costo total: $${currency.format(total)}`);
+        console.log(`Última vacunación: ${lastVaccination ? lastVaccination.date : 'sin registro'}`);
+    }
 }
+
+module.exports = registry;

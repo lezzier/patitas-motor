@@ -418,3 +418,56 @@ Para evitarlo, `sumPrices` suma los precios completos de todas las ramas. Solo `
 ## Verificación
 
 Con `node pruebas/catalogo.js` comprobé la ruta Patitas › Cirugías › Esterilización › Gata, el retorno temprano y la ausencia de Peluquería. En el catálogo original, el rango inclusivo de $80.000 a $150.000 contiene Consulta a domicilio, Dermatología, Cardiología, Con anestesia y Triple felina. Una categoría vacía devuelve null al buscar el servicio o su ruta, 0 para el paquete y un arreglo vacío para el rango.
+
+# Reto 11 — Recursión sobre historiales
+
+## Cómo se imprime al revés
+
+Cada llamada de `printReverse()` conserva el nodo actual mientras procesa el siguiente. Al llegar a null termina el descenso. Como la impresión ocurre después de la llamada recursiva, la última llamada pendiente imprime primero. La pila de llamadas funciona en orden LIFO.
+
+```text
+Lola, descenso    02/02 → 15/03 → 20/05 → null
+Lola, impresión   20/05 → 15/03 → 02/02
+```
+
+El método conserva los enlaces y no crea arreglos ni pilas explícitas. Sí consume espacio en la pila de llamadas. El arreglo invertido se usa únicamente como referencia en la prueba.
+
+## Comparación con los mismos datos
+
+Ejecuté `node pruebas/listaRecursiva.js` con los historiales de `src/reporte.js`. Las versiones coincidieron en tamaño, costo, primera coincidencia de búsqueda y orden de impresión.
+
+| Historial | Tamaño | Costo | Fechas impresas de la más reciente a la más antigua |
+|---|---:|---:|---|
+| Lola | 3 | $275.000 | 20/05, 15/03, 02/02 |
+| Toby | 3 | $265.000 | 05/04, 12/01, 10/01 |
+| Mía | 2 | $280.000 | 25/02, 18/02 |
+| Lista vacía | 0 | $0 | Ninguna |
+
+Comparé las búsquedas por vacunación anual, por la Dra. Ríos, por costo cero y por un motivo inexistente. En cada caso ambos métodos devolvieron el mismo objeto o null.
+
+## Prueba con 100.000 nodos
+
+En Node.js v26.12.0, con la configuración predeterminada, generé 100.000 atenciones y ejecuté ambos conteos sobre la misma lista.
+
+```text
+Conteo iterativo: 100000
+Conteo recursivo: RangeError: Maximum call stack size exceeded
+```
+
+El recorrido iterativo mantiene un contador y una referencia al nodo actual. En cambio, en `1 + count(node.next)` cada llamada espera el resultado de la siguiente antes de sumar 1. La pila necesita O(n) de memoria auxiliar y alcanzó su límite antes de llegar a null. Los 100.000 nodos son el tamaño ensayado. El límite exacto depende del entorno y del tamaño de cada llamada.
+
+## Complejidad y decisiones para el motor
+
+Se compara el peor caso para n atenciones con costo constante por condición y por impresión individual. La memoria auxiliar excluye los nodos ya almacenados.
+
+| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva |
+|---|---|---|---|---|
+| Contar recorriendo los nodos | O(n) | O(1) | O(n) | O(n) |
+| Sumar costos | O(n) | O(1) | O(n) | O(n) |
+| Buscar la primera coincidencia | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) | O(n) con copia invertida | O(n) | O(n) en la pila de llamadas |
+
+- **Tamaño.** Mantengo `getSize()` como método oficial. Lee el contador actualizado en cada inserción y eliminación en O(1) de tiempo y memoria. El recorrido iterativo de la tabla sirve para verificar ese contador.
+- **Costo.** Mantengo la suma iterativa con `traverse()` del reporte. Acumula el costo mientras muestra las atenciones y usa memoria auxiliar constante.
+- **Búsqueda.** Mantengo `find()` iterativo. Ambas versiones terminan en la primera coincidencia, pero la iterativa puede llegar al final sin acumular llamadas.
+- **Impresión inversa.** Adopto `printReverse()` recursivo para historiales cortos porque conserva los enlaces sin crear una copia explícita. Para historiales grandes evitaría esta versión por el riesgo de desbordamiento. La alternativa iterativa de la prueba requiere una copia de O(n) y queda fuera de la restricción del método solicitado.
