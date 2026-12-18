@@ -223,3 +223,21 @@ El mejor caso ocurre si la lista está vacía o si la cabeza cumple la condició
 ### ¿Por qué eliminar la cola requiere recorrer la lista?
 
 `tail` permite acceder directamente al último nodo, pero cada nodo solo guarda un enlace hacia adelante. Para eliminar C en A → B → C necesitamos encontrar B, dejar su enlace en null y convertirlo en la nueva cola. Por eso avanzamos desde `head` guardando el nodo anterior en `previous` mientras `current` avanza hasta C.
+
+# Reto 4 — Registro clínico y reporte v0.1
+
+## Lista enlazada frente a arreglo
+
+Se comparan una lista simplemente enlazada con cabeza y cola y un arreglo dinámico con acceso por índice. El historial tiene n atenciones y k es una posición válida entre 1 y n. La condición de búsqueda cuesta O(1).
+
+| Operación | Lista enlazada | Arreglo |
+|---|---|---|
+| Agregar al final | O(1) mediante la cola | O(1) amortizado con `push`, O(n) si hay que copiar los elementos al ampliar la capacidad |
+| Agregar al inicio | O(1) al cambiar la cabeza | O(n) al desplazar los elementos con `unshift` |
+| Acceder a la atención número k | O(k) desde la cabeza, O(n) en el peor caso | O(1) por acceso directo a la posición k − 1 |
+| Buscar por condición | O(n) en el peor caso | O(n) en el peor caso |
+| Eliminar la primera atención | O(1) al mover la cabeza | O(n) al desplazar los elementos con `shift` |
+
+## Última vacunación
+
+Las atenciones se cargan de la más antigua a la más reciente. Al imprimir el historial contamos las vacunaciones. Como `find` devuelve la primera coincidencia, su condición descuenta una unidad por cada vacunación y solo se cumple cuando el contador llega a cero. Si ninguna atención es una vacunación, `find` devuelve null y el reporte muestra «sin registro». Los dos recorridos cuestan O(n) en total y requieren O(1) de espacio auxiliar por historial.
