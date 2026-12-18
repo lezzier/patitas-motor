@@ -77,3 +77,100 @@ Al ejecutar el código con el enlace perdido (`attention1.next = null`):
 4. El bucle finaliza.
 5. **Resultado:** La suma total impresa es `85000` en lugar de los `275000` esperados ($85\,000 + 40\,000 + 150\,000$).
 
+# Reto 2 — Lista enlazada
+
+## Dibujos previos a la implementación
+
+Cada letra representa un nodo. X es el nuevo nodo y cada flecha entre nodos representa un enlace `next`.
+
+### 1. Agregar al final de una lista vacía
+
+```text
+Antes     head → null     tail → null     size = 0
+Después   head → X → null                 size = 1
+                 ↑
+                tail
+```
+
+Tanto `head` como `tail` pasan a apuntar a X. Su enlace `next` permanece en null.
+
+### 2. Agregar al inicio de una lista vacía
+
+```text
+Antes     head → null     tail → null     size = 0
+Después   head → X → null                 size = 1
+                 ↑
+                tail
+```
+
+X es el primer y último nodo. Ambas referencias apuntan a X y `X.next` queda en null.
+
+### 3. Agregar al final con un nodo
+
+```text
+Antes     head → A → null                 size = 1
+                 ↑
+                tail
+
+Después   head → A → X → null             size = 2
+                     ↑
+                    tail
+```
+
+`A.next` apunta a X y `tail` pasa de A a X. La cabeza sigue en A.
+
+### 4. Agregar al inicio con un nodo
+
+```text
+Antes     head → A → null                 size = 1
+                 ↑
+                tail
+
+Después   head → X → A → null             size = 2
+                     ↑
+                    tail
+```
+
+Primero enlazamos `X.next` con A y luego movemos `head` a X. La cola sigue en A.
+
+### 5. Agregar al final con varios nodos
+
+```text
+Antes     head → A → B → C → null         size = 3
+                         ↑
+                        tail
+
+Después   head → A → B → C → X → null     size = 4
+                             ↑
+                            tail
+```
+
+Usamos `tail` para conectar `C.next` con X y después movemos `tail` a X. La cabeza sigue en A.
+
+### 6. Agregar al inicio con varios nodos
+
+```text
+Antes     head → A → B → C → null         size = 3
+                         ↑
+                        tail
+
+Después   head → X → A → B → C → null     size = 4
+                             ↑
+                            tail
+```
+
+Enlazamos `X.next` con la cabeza anterior, A, antes de mover `head` a X. Así conservamos el resto de la cadena. La cola sigue en C.
+
+## Complejidad temporal
+
+Sea n la cantidad de nodos de la lista.
+
+| Método | Tiempo | Motivo |
+|---|---|---|
+| `constructor()` | O(1) | Inicializa dos referencias y un contador. |
+| `append(data)` | O(1) | Accede al último nodo mediante `tail` y actualiza un número fijo de referencias. |
+| `prepend(data)` | O(1) | Conecta el nuevo nodo con `head` y actualiza la cabeza. |
+| `traverse(callback)` | O(n) | Visita cada nodo una vez, suponiendo que cada llamada al callback cuesta O(1). |
+| `toArray()` | O(n) | Recorre la lista una vez y agrega cada dato al arreglo con costo amortizado O(1). |
+| `isEmpty()` | O(1) | Compara el contador con cero. |
+| `getSize()` | O(1) | Devuelve el contador que se actualiza en cada inserción. |
